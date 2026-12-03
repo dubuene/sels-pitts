@@ -1,22 +1,26 @@
-/.phpunit.cache
-/node_modules
-/public/build
-/public/fonts-manifest.dev.json
-/public/hot
-/public/storage
-/storage/*.key
-/storage/pail
-/vendor
+# Dependencies
+node_modules/
+/.pnp
+.pnp.js
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+/dist
+
+# Environment
 .env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-npm-debug.log
-yarn-error.log
-/auth.json
+.env.local
+.env.*.local
+.env.production.local
+
+# IDE & Editor
 /.fleet
 /.idea
 /.nova
@@ -33,8 +37,26 @@ yarn-error.log
 /.kiro
 /.pi
 /.mcp.json
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.pem
+/auth.json
+
+# Documentation
 /AGENTS.md
 /CLAUDE.md
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Prisma
+prisma/migrations/
