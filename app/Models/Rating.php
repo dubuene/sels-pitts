@@ -1,21 +1,25 @@
-<?php
+﻿<?php
 
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-/**
- * @property int $user_id
- * @property string $site_key
- * @property int $score 1 (turd) to 10 (roses)
- */
 class Rating extends Model
 {
-    protected $fillable = ['user_id', 'site_key', 'score'];
+    protected $fillable = [
+        'value',
+        'comment',
+        'user_id',
+        'article_id',
+    ];
 
-    public function user(): BelongsTo
+    public function user()
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function article()
+    {
+        return $this->belongsTo(Article::class);
     }
 }

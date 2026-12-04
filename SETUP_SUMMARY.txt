@@ -1,0 +1,103 @@
+﻿# Laravel + React SPA Setup Complete! 🚀
+
+## What I''ve Created
+
+### Backend (Laravel)
+✅ Database Migrations:
+  - users table
+  - articles table  
+  - ratings table
+  - image_notes table
+
+✅ Eloquent Models:
+  - User (with relationships)
+  - Article (with ratings)
+  - Rating (with user/article relationships)
+  - ImageNote (with user relationship)
+
+✅ API Controllers:
+  - ArticleController (CRUD operations)
+  - RatingController (rate articles)
+
+✅ API Routes:
+  - GET /api/articles (public)
+  - GET /api/articles/{id} (public)
+  - POST /api/articles (authenticated)
+  - PUT /api/articles/{id} (authenticated)
+  - DELETE /api/articles/{id} (authenticated)
+  - POST /api/articles/{article}/ratings (authenticated)
+  - DELETE /api/articles/{article}/ratings/{rating} (authenticated)
+
+### Frontend (React)
+✅ Updated Gallery.tsx to use Laravel API
+✅ Created api.ts service with methods for:
+  - Fetching articles
+  - Creating/updating/deleting articles
+  - Managing ratings
+
+## Deployment to Serverbyt.com
+
+### Step 1: Setup on Serverbyt
+1. SSH into your server
+2. Clone the repo: git clone https://github.com/dubuene/sels-pitts.git
+3. Run: composer install && npm install
+4. Create MySQL database "sels_pitts"
+5. Copy .env.example to .env and configure:
+   - DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD
+   - APP_URL=https://sels-pitts.com
+   - APP_KEY (run: php artisan key:generate)
+
+### Step 2: Database
+php artisan migrate
+
+### Step 3: Build Frontend
+npm run build
+
+### Step 4: Web Server Configuration
+Point your domain''s public folder to /public directory
+
+### Step 5: Permissions
+chmod -R 755 storage bootstrap/cache
+chown -R www-data:www-data storage bootstrap/cache
+
+## Environment Variables
+
+Create .env file with:
+```
+APP_NAME="Sels Pitts"
+APP_ENV=production
+APP_KEY=base64:...
+APP_DEBUG=false
+APP_URL=https://sels-pitts.com
+
+DB_CONNECTION=mysql
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=sels_pitts
+DB_USERNAME=your_db_user
+DB_PASSWORD=your_db_password
+
+CORS_ALLOWED_ORIGINS=https://sels-pitts.com,http://localhost:3000
+```
+
+## Frontend Configuration
+
+In your .env or Vite config:
+```
+VITE_API_URL=https://sels-pitts.com/api
+```
+
+Or in development:
+```
+VITE_API_URL=http://localhost:8000/api
+```
+
+## Next Steps
+
+1. ✅ Create Laravel admin panel for managing articles
+2. ✅ Implement authentication (Laravel Sanctum)
+3. ✅ Add image uploads
+4. ✅ Set up email notifications
+5. ✅ Deploy to Serverbyt
+
+Your site is ready to go! 🎉

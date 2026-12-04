@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
-import { collection, query, where, getDocs } from 'firebase/firestore'
-import { db } from '../lib/firebase'
-import { Article } from '../types/firestore'
+import { articleApi, Article } from '../lib/api'
 
 export default function Gallery() {
   const [articles, setArticles] = useState<Article[]>([])
@@ -10,15 +8,8 @@ export default function Gallery() {
   useEffect(() => {
     const fetchArticles = async () => {
       try {
-        const q = query(
-          collection(db, 'articles'),
-          where('published', '==', true)
-        )
-        const snapshot = await getDocs(q)
-        setArticles(snapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        } as Article)))
+        const data = await articleApi.getPublished()
+        setArticles(data)
       } catch (error) {
         console.error('Error fetching articles:', error)
       } finally {
@@ -59,7 +50,7 @@ export default function Gallery() {
           {articles.map(article => (
             <div
               key={article.id}
-              className="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hover:shadow-lg transition"
+              className="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden"
             >
               <div className="aspect-video bg-slate-200 dark:bg-slate-800"></div>
               <div className="p-4">
